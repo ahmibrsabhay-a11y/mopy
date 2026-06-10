@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Links | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- PROFILE / ABOUT ME SECTION -->
+        <div class="profile-section">
+            <!-- REPLACE 'avatar.jpg' WITH YOUR IMAGE FILE NAME -->
+            <img src="images/avatar.jpg" alt="Profile Picture" class="avatar">
+            
+            <h1 class="name">mopeys</h1>
+            <p class="bio">Developer | Creator | Youtuber <br> Welcome to my digital garden 🌱</p>
+        </div>
+
+        <!-- LINKS SECTION (EDIT THESE) -->
+        <div class="links">
+            <a href="https://youtube.com" target="_blank" class="link-btn">
+                <i class="fa-brands fa-youtube"></i> My YouTube Channel
+            </a>
+            
+            <a href="https://twitter.com" target="_blank" class="link-btn">
+                <i class="fa-brands fa-twitter"></i> Twitter / X
+            </a>
+
+            <a href="https://instagram.com" target="_blank" class="link-btn">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+            
+            <a href="ahmibrsabhay@gmail.com" class="link-btn">
+                <i class="fa-solid fa-envelope"></i> Contact Me
+            </a>
+
+            <a href="https://www.google.com/search?q=horn&oq=horn&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiPAjIHCAIQABiPAjIHCAMQABiPAtIBCDExMTBqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8" target="_blank" class="link-btn">
+                <i class="fa-solid fa-star"></i> horn
+            </a>
+
+        </div>
+
+        <!-- EMBEDS SECTION (DISCORD + SPOTIFY) -->
+<div class="embeds">
+
+    <h3>Discord Status 💬</h3>
+
+    <div id="discord-status" class="discord-card">
+        Loading Discord status...
+    </div>
+
+
+    <h3>Now Playing 🎧</h3>
+
+    <div id="spotify">
+        Loading Spotify...
+    </div>
+
+
+    <h3>Latest Video 🎥</h3>
+
+    <iframe 
+        width="100%" 
+        height="200" 
+        src="https://www.youtube.com/embed/F09qaP7eEWc"
+        title="YouTube video player"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+
+<script>
+
+const discordID = "1508927851615748116";
+
+
+fetch(`https://api.lanyard.rest/v1/users/${discordID}`)
+.then(res => res.json())
+.then(data => {
+
+    const user = data.data;
+
+    document.getElementById("discord-status").innerHTML = `
+        <h4>${user.discord_user.username}</h4>
+        <p>Status: ${user.discord_status}</p>
+    `;
+
+
+    if(user.spotify){
+
+        document.getElementById("spotify").innerHTML = `
+
+        <div class="spotify-card">
+
+            <img src="${user.spotify.album_art_url}" width="120">
+
+            <h4>${user.spotify.song}</h4>
+
+            <p>
+            ${user.spotify.artist}
+            </p>
+
+        </div>
+
+        `;
+
+    } else {
+
+        document.getElementById("spotify").innerHTML =
+        "Not listening to Spotify";
+
+    }
+
+});
+
+</script>
+
+        <!-- FOOTER -->
+        <footer>
+    <a href="https://github.com/ahmibrsabhay" target="_blank">
+        <i class="fa-brands fa-github"></i>
+    </a>
+
+    <a href="https://discord.gg/greed" target="_blank">
+        <i class="fa-brands fa-discord"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/@dont_exist" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+</footer>
+    </div>
+
+</body>
+</html>
